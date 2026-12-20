@@ -46,6 +46,9 @@
     <nav class="tabs" aria-label="Calculator tools">
       <button class="tab active" id="discountTab" type="button" data-tr="İndirim Hesaplayıcı" data-en="Discount Calculator">İndirim Hesaplayıcı</button>
       <button class="tab" id="vatTab" type="button" data-tr="KDV Hesaplayıcı" data-en="VAT Calculator">KDV Hesaplayıcı</button>
+      <button class="tab" id="percentTab" type="button" data-tr="Yüzde Hesaplayıcı" data-en="Percentage Calculator">Yüzde Hesaplayıcı</button>
+      <button class="tab" id="splitTab" type="button" data-tr="Hesap Paylaşımı" data-en="Bill Splitter">Hesap Paylaşımı</button>
+      <button class="tab" id="gradeTab" type="button" data-tr="Not Ortalaması" data-en="Grade Average">Not Ortalaması</button>
     </nav>
 
     <main class="card" id="discountCard">
@@ -77,6 +80,33 @@
         <div class="details"><span id="vatBaseLabel" data-tr="KDV hariç tutar" data-en="Amount before VAT">KDV hariç tutar</span><strong id="vatBase">₺0,00</strong></div>
       </div>
     </main>
+    <main class="card" id="percentCard" hidden>
+      <h2 data-tr="Yüzde Hesaplayıcı" data-en="Percentage Calculator">Yüzde Hesaplayıcı</h2>
+      <p class="hint" data-tr="Bir sayının belirli bir yüzdesini hesapla." data-en="Find a percentage of any number.">Bir sayının belirli bir yüzdesini hesapla.</p>
+      <div class="grid">
+        <div class="field"><label for="percentValue" data-tr="Sayı" data-en="Number">Sayı</label><input id="percentValue" type="number" placeholder="200"></div>
+        <div class="field"><label for="percentRate" data-tr="Yüzde (%)" data-en="Percentage (%)">Yüzde (%)</label><input id="percentRate" type="number" placeholder="15"></div>
+      </div>
+      <div class="result" aria-live="polite"><div class="caption" data-tr="Sonuç" data-en="Result">Sonuç</div><div class="value" id="percentResult">0</div></div>
+    </main>
+
+    <main class="card" id="splitCard" hidden>
+      <h2 data-tr="Hesap Paylaşımı" data-en="Bill Splitter">Hesap Paylaşımı</h2>
+      <p class="hint" data-tr="Toplam hesabı kişi sayısına göre bölüştür." data-en="Split a total bill equally between people.">Toplam hesabı kişi sayısına göre bölüştür.</p>
+      <div class="grid">
+        <div class="field"><label for="billTotal" data-tr="Toplam tutar (₺)" data-en="Total amount (₺)">Toplam tutar (₺)</label><input id="billTotal" type="number" min="0" step="0.01" placeholder="1200"></div>
+        <div class="field"><label for="peopleCount" data-tr="Kişi sayısı" data-en="Number of people">Kişi sayısı</label><input id="peopleCount" type="number" min="1" step="1" value="2"></div>
+      </div>
+      <div class="result" aria-live="polite"><div class="caption" data-tr="Kişi başı ödeme" data-en="Per person">Kişi başı ödeme</div><div class="value" id="splitResult">₺0,00</div></div>
+    </main>
+
+    <main class="card" id="gradeCard" hidden>
+      <h2 data-tr="Not Ortalaması" data-en="Grade Average">Not Ortalaması</h2>
+      <p class="hint" data-tr="Notlarını virgülle ayırarak yaz. Örnek: 80, 75, 90" data-en="Enter your grades separated by commas. Example: 80, 75, 90">Notlarını virgülle ayırarak yaz. Örnek: 80, 75, 90</p>
+      <div class="field"><label for="grades" data-tr="Notlar (0–100)" data-en="Grades (0–100)">Notlar (0–100)</label><input id="grades" type="text" placeholder="80, 75, 90"></div>
+      <div class="result" aria-live="polite"><div class="caption" data-tr="Aritmetik ortalama" data-en="Average grade">Aritmetik ortalama</div><div class="value" id="gradeResult">0</div></div>
+    </main>
+
     <div class="foot">QuickKit · <span data-tr="Ücretsiz çevrimiçi araçlar" data-en="Free online tools">Ücretsiz çevrimiçi araçlar</span></div>
   </div>
 <script>
@@ -104,23 +134,46 @@
     $('vatBaseLabel').textContent = language==='tr'?'KDV hariç tutar':'Amount before VAT';
   }
   function showTool(tool){
-    const discount = tool==='discount';
-    $('discountCard').hidden = !discount; $('vatCard').hidden = discount;
-    $('discountTab').classList.toggle('active',discount); $('vatTab').classList.toggle('active',!discount);
+    const tools = ['discount','vat','percent','split','grade'];
+    tools.forEach(name => {
+      $(name+'Card').hidden = name !== tool;
+      $(name+'Tab').classList.toggle('active', name === tool);
+    });
+  }
+  function updatePercent(){
+    const value = Number($('percentValue').value) || 0;
+    const rate = Number($('percentRate').value) || 0;
+    const result = value * rate / 100;
+    $('percentResult').textContent = new Intl.NumberFormat(language==='tr'?'tr-TR':'en-US',{maximumFractionDigits:2}).format(result);
+  }
+  function updateSplit(){
+    const total = Math.max(0, Number($('billTotal').value) || 0);
+    const people = Math.max(1, Math.floor(Number($('peopleCount').value) || 1));
+    $('splitResult').textContent = money(total/people);
+  }
+  function updateGrade(){
+    const raw = $('grades').value.trim();
+    const values = raw.split(/[;,\\s]+/).filter(Boolean).map(Number);
+    const valid = values.length && values.every(n=>Number.isFinite(n)&&n>=0&&n<=100);
+    $('gradeResult').textContent = valid
+      ? new Intl.NumberFormat(language==='tr'?'tr-TR':'en-US',{maximumFractionDigits:2}).format(values.reduce((a,b)=>a+b,0)/values.length)
+      : '—';
   }
   function setLanguage(lang){
     language=lang; document.documentElement.lang=lang;
     document.querySelectorAll('[data-tr]').forEach(el=>{el.textContent=el.dataset[lang];});
     $('langBtn').textContent=lang==='tr'?'English':'Türkçe';
-    updateDiscount(); updateVat();
+    updateDiscount(); updateVat(); updatePercent(); updateSplit(); updateGrade();
   }
   ['price','discount'].forEach(id=>$(id).addEventListener('input',updateDiscount));
   ['vatPrice','vatRate','vatMode'].forEach(id=>$(id).addEventListener('input',updateVat));
+  ['percentValue','percentRate'].forEach(id=>$(id).addEventListener('input',updatePercent));
+  ['billTotal','peopleCount'].forEach(id=>$(id).addEventListener('input',updateSplit));
+  $('grades').addEventListener('input',updateGrade);
   $('vatMode').addEventListener('change',updateVat);
-  $('discountTab').addEventListener('click',()=>showTool('discount'));
-  $('vatTab').addEventListener('click',()=>showTool('vat'));
+  ['discount','vat','percent','split','grade'].forEach(name=>$(name+'Tab').addEventListener('click',()=>showTool(name)));
   $('langBtn').addEventListener('click',()=>setLanguage(language==='tr'?'en':'tr'));
-  updateDiscount(); updateVat();
+  updateDiscount(); updateVat(); updatePercent(); updateSplit(); updateGrade();
 </script>
 </body>
 </html>
