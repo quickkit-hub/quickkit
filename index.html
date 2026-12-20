@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="LAIzz0NJa5nZEfIEndoxSLKs-CLtzphSk36b0B-VQcM" />
-  <meta name="description" content="QuickKit — Free online calculators for everyday use. Ücretsiz çevrimiçi hesaplama araçları.">
-  <title>QuickKit — Free Online Tools</title>
+  <meta name="description" content="Free online discount, VAT, percentage, bill splitting and grade average calculators. Ücretsiz indirim, KDV, yüzde, hesap paylaşımı ve not ortalaması hesaplayıcıları.">
+  <link rel="canonical" href="https://quickkit-hub.github.io/quickkit/">
+  <title>Free Online Calculators | QuickKit</title>
   <style>
     :root{--bg:#0b1020;--panel:#131b2e;--panel2:#19243a;--text:#f4f7ff;--muted:#9aa8c2;--line:#293650;--accent:#79e0c3;--accent2:#a6f2dc}
     *{box-sizing:border-box}
@@ -29,6 +30,13 @@
     .result .caption{color:var(--muted);font-size:13px;font-weight:700}.value{font-size:clamp(27px,5vw,36px);font-weight:850;letter-spacing:-1px;margin:5px 0;color:var(--accent)}
     .details{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;color:var(--muted);font-size:14px}
     .details strong{color:var(--text)}
+    .content{max-width:760px;margin:34px auto 0;color:var(--muted);line-height:1.7}
+    .content h2,.content h3{color:var(--text);line-height:1.3}
+    .content h2{font-size:23px;margin:28px 0 10px}
+    .content h3{font-size:17px;margin:20px 0 6px}
+    .content p{margin:8px 0 14px}
+    .faq{padding:14px 0;border-bottom:1px solid var(--line)}
+    .faq h3{margin:0 0 5px}
     .foot{text-align:center;color:#71809d;font-size:12px;margin-top:28px}
     @media(max-width:560px){.wrap{padding-top:22px}header{margin-bottom:34px}.grid{grid-template-columns:1fr}.details{font-size:13px}}
   </style>
@@ -107,6 +115,32 @@
       <div class="field"><label for="grades" data-tr="Notlar (0–100)" data-en="Grades (0–100)">Notlar (0–100)</label><input id="grades" type="text" placeholder="80, 75, 90"></div>
       <div class="result" aria-live="polite"><div class="caption" data-tr="Aritmetik ortalama" data-en="Average grade">Aritmetik ortalama</div><div class="value" id="gradeResult">0</div></div>
     </main>
+
+    <section class="content" aria-label="Calculator guides">
+      <h2 data-tr="Ücretsiz çevrimiçi hesaplama araçları" data-en="Free online calculators">Ücretsiz çevrimiçi hesaplama araçları</h2>
+      <p data-tr="QuickKit; alışverişte indirim tutarını bulmak, KDV eklemek veya çıkarmak, yüzde hesaplamak, ortak hesabı bölüştürmek ve not ortalamasını öğrenmek için kullanabileceğin ücretsiz araçları tek sayfada bir araya getirir. Hesaplama yapmak için üyelik gerekmez." data-en="QuickKit brings together free tools for calculating discounts, adding or removing VAT, finding percentages, splitting bills and working out grade averages. Everything is available on one page, with no account required.">QuickKit; alışverişte indirim tutarını bulmak, KDV eklemek veya çıkarmak, yüzde hesaplamak, ortak hesabı bölüştürmek ve not ortalamasını öğrenmek için kullanabileceğin ücretsiz araçları tek sayfada bir araya getirir. Hesaplama yapmak için üyelik gerekmez.</p>
+
+      <h3 data-tr="İndirim hesaplama" data-en="Discount calculation">İndirim hesaplama</h3>
+      <p data-tr="Bir ürünün ilk fiyatını ve indirim oranını girerek indirimli satış fiyatını ve cebinde kalacak tutarı hesaplayabilirsin. Örneğin yüzde 20 indirimli bir ürünün yeni fiyatını hızlıca görebilirsin." data-en="Enter an item's original price and discount rate to calculate its sale price and the amount saved. You can quickly check the new price after a 20% discount, for example.">Bir ürünün ilk fiyatını ve indirim oranını girerek indirimli satış fiyatını ve cebinde kalacak tutarı hesaplayabilirsin. Örneğin yüzde 20 indirimli bir ürünün yeni fiyatını hızlıca görebilirsin.</p>
+
+      <h3 data-tr="KDV hesaplama" data-en="VAT calculation">KDV hesaplama</h3>
+      <p data-tr="KDV hesaplayıcı ile KDV hariç bir tutara vergi ekleyebilir veya KDV dahil bir tutarın vergi hariç değerini bulabilirsin. Kullanacağın KDV oranını kendin girebilirsin; doğru oranı işlemine göre kontrol et." data-en="Use the VAT calculator to add tax to a pre-tax amount or find the pre-tax value of a VAT-inclusive amount. Enter the rate that applies to your transaction and verify the correct rate when needed.">KDV hesaplayıcı ile KDV hariç bir tutara vergi ekleyebilir veya KDV dahil bir tutarın vergi hariç değerini bulabilirsin. Kullanacağın KDV oranını kendin girebilirsin; doğru oranı işlemine göre kontrol et.</p>
+
+      <h3 data-tr="Yüzde hesaplama" data-en="Percentage calculation">Yüzde hesaplama</h3>
+      <p data-tr="Yüzde hesaplayıcı, herhangi bir sayının belirli bir yüzdesinin kaç olduğunu bulur. Sayıyı ve yüzde oranını girmen yeterlidir." data-en="The percentage calculator finds what a given percentage of a number is. Simply enter the number and the percentage rate.">Yüzde hesaplayıcı, herhangi bir sayının belirli bir yüzdesinin kaç olduğunu bulur. Sayıyı ve yüzde oranını girmen yeterlidir.</p>
+
+      <h3 data-tr="Hesap paylaşımı" data-en="Bill splitting">Hesap paylaşımı</h3>
+      <p data-tr="Arkadaşlarınla veya ailenle ortak bir masrafı eşit paylaşmak için toplam tutarı ve kişi sayısını gir. QuickKit kişi başına düşen tutarı hesaplar." data-en="To split a shared expense equally, enter the total amount and the number of people. QuickKit calculates each person's share.">Arkadaşlarınla veya ailenle ortak bir masrafı eşit paylaşmak için toplam tutarı ve kişi sayısını gir. QuickKit kişi başına düşen tutarı hesaplar.</p>
+
+      <h3 data-tr="Not ortalaması hesaplama" data-en="Grade average calculation">Not ortalaması hesaplama</h3>
+      <p data-tr="Notlarını virgül veya boşlukla ayırarak gir. Araç, 0 ile 100 arasındaki notlarının aritmetik ortalamasını gösterir. Bu sonuç resmi karne veya okul değerlendirme sisteminin yerine geçmez." data-en="Enter your grades separated by commas or spaces. The tool calculates the arithmetic average of grades from 0 to 100. This result does not replace an official school grading system.">Notlarını virgül veya boşlukla ayırarak gir. Araç, 0 ile 100 arasındaki notlarının aritmetik ortalamasını gösterir. Bu sonuç resmi karne veya okul değerlendirme sisteminin yerine geçmez.</p>
+
+      <h2 data-tr="Sık sorulan sorular" data-en="Frequently asked questions">Sık sorulan sorular</h2>
+      <div class="faq"><h3 data-tr="QuickKit ücretsiz mi?" data-en="Is QuickKit free?">QuickKit ücretsiz mi?</h3><p data-tr="Evet. Bu sayfadaki hesaplama araçlarını ücretsiz kullanabilirsin." data-en="Yes. You can use the calculators on this page for free.">Evet. Bu sayfadaki hesaplama araçlarını ücretsiz kullanabilirsin.</p></div>
+      <div class="faq"><h3 data-tr="Hesaplama yapmak için kayıt olmam gerekiyor mu?" data-en="Do I need to sign up?">Hesaplama yapmak için kayıt olmam gerekiyor mu?</h3><p data-tr="Hayır. Araçları kullanmak için hesap oluşturman gerekmez." data-en="No. You do not need to create an account to use the tools.">Hayır. Araçları kullanmak için hesap oluşturman gerekmez.</p></div>
+      <div class="faq"><h3 data-tr="QuickKit telefonumda çalışır mı?" data-en="Does QuickKit work on mobile?">QuickKit telefonumda çalışır mı?</h3><p data-tr="Evet. Sayfa telefon, tablet ve bilgisayar ekranlarına uyum sağlayacak şekilde tasarlanmıştır." data-en="Yes. The page is designed to work on phones, tablets and desktop screens.">Evet. Sayfa telefon, tablet ve bilgisayar ekranlarına uyum sağlayacak şekilde tasarlanmıştır.</p></div>
+      <div class="faq"><h3 data-tr="Hesaplama sonuçları resmi belge yerine geçer mi?" data-en="Are the results official?">Hesaplama sonuçları resmi belge yerine geçer mi?</h3><p data-tr="Hayır. QuickKit genel amaçlı pratik hesaplamalar sunar. Önemli finansal, vergisel veya akademik işlemlerde ilgili kurumun güncel bilgilerini kontrol et." data-en="No. QuickKit provides general-purpose calculations. For important financial, tax or academic matters, check the current information from the relevant authority.">Hayır. QuickKit genel amaçlı pratik hesaplamalar sunar. Önemli finansal, vergisel veya akademik işlemlerde ilgili kurumun güncel bilgilerini kontrol et.</p></div>
+    </section>
 
     <div class="foot">QuickKit · <span data-tr="Ücretsiz çevrimiçi araçlar" data-en="Free online tools">Ücretsiz çevrimiçi araçlar</span></div>
   </div>
