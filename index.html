@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickKit — Free Everyday Calculators</title>
+  <meta name="description" content="Free, simple everyday calculators in English and Turkish.">
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#65718a; --line:#e4e8f0; --accent:#315efb; --bg:#f5f7fb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+    header { max-width:960px; margin:auto; padding:26px 20px 12px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .brand { font-size:23px; font-weight:800; letter-spacing:-.7px; }
+    .brand span { color:var(--accent); }
+    button, input { font:inherit; }
+    .lang { border:1px solid var(--line); background:white; border-radius:10px; padding:9px 13px; cursor:pointer; font-weight:650; }
+    main { max-width:960px; margin:35px auto; padding:0 20px; }
+    .eyebrow { color:var(--accent); font-weight:750; text-transform:uppercase; font-size:12px; letter-spacing:1.4px; }
+    h1 { font-size:clamp(32px,6vw,48px); letter-spacing:-1.7px; line-height:1.08; margin:10px 0; }
+    .intro { color:var(--muted); max-width:620px; line-height:1.6; }
+    .card { margin-top:28px; max-width:620px; background:white; border:1px solid var(--line); border-radius:20px; padding:25px; box-shadow:0 12px 35px #1720330b; }
+    h2 { margin:0 0 8px; font-size:23px; }
+    .sub { color:var(--muted); margin:0 0 22px; line-height:1.5; }
+    label { display:block; font-weight:650; font-size:14px; margin:16px 0 7px; }
+    input { width:100%; padding:13px 14px; border:1px solid #d9deea; border-radius:10px; outline:none; }
+    input:focus { border-color:var(--accent); box-shadow:0 0 0 3px #315efb1a; }
+    .result { background:#f0f4ff; border-radius:13px; padding:17px; margin-top:20px; }
+    .result small { color:var(--muted); display:block; margin-bottom:5px; }
+    .amount { font-size:32px; font-weight:800; letter-spacing:-1px; }
+    .details { display:flex; justify-content:space-between; gap:12px; margin-top:10px; color:var(--muted); font-size:14px; }
+    footer { max-width:960px; margin:55px auto 25px; padding:0 20px; color:var(--muted); font-size:13px; }
+    @media(max-width:520px){ .card{padding:19px;} header{padding-top:20px;} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Quick<span>Kit</span></div>
+    <button class="lang" id="langBtn" type="button">Türkçe</button>
+  </header>
+  <main>
+    <div class="eyebrow" id="eyebrow">Free online tools</div>
+    <h1 id="headline">Small tools. Clear answers.</h1>
+    <p class="intro" id="intro">QuickKit brings simple, free calculators together in one place. No sign-up needed.</p>
+
+    <section class="card" aria-labelledby="toolTitle">
+      <h2 id="toolTitle">Discount Calculator</h2>
+      <p class="sub" id="toolSub">Find the sale price and how much you save.</p>
+
+      <label for="price" id="priceLabel">Original price</label>
+      <input id="price" type="number" min="0" step="0.01" value="100" inputmode="decimal">
+
+      <label for="discount" id="discountLabel">Discount (%)</label>
+      <input id="discount" type="number" min="0" max="100" step="0.1" value="20" inputmode="decimal">
+
+      <div class="result" aria-live="polite">
+        <small id="finalLabel">Price after discount</small>
+        <div class="amount" id="finalPrice">80.00</div>
+        <div class="details"><span id="savedLabel">You save</span><strong id="saved">20.00</strong></div>
+      </div>
+    </section>
+  </main>
+  <footer id="footerText">QuickKit provides general calculations for convenience. Check important prices and terms with the relevant provider.</footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    let language = "en";
+    const copy = {
+      en: {
+        button:"Türkçe", eyebrow:"Free online tools", headline:"Small tools. Clear answers.",
+        intro:"QuickKit brings simple, free calculators together in one place. No sign-up needed.",
+        title:"Discount Calculator", sub:"Find the sale price and how much you save.",
+        price:"Original price", discount:"Discount (%)", final:"Price after discount",
+        saved:"You save", footer:"QuickKit provides general calculations for convenience. Check important prices and terms with the relevant provider."
+      },
+      tr: {
+        button:"English", eyebrow:"Ücretsiz çevrimiçi araçlar", headline:"Küçük araçlar. Net cevaplar.",
+        intro:"QuickKit, kullanışlı ve ücretsiz hesaplama araçlarını tek yerde toplar. Üyelik gerekmez.",
+        title:"İndirim Hesaplayıcı", sub:"İndirimli fiyatı ve tasarruf miktarını hesapla.",
+        price:"İlk fiyat", discount:"İndirim (%)", final:"İndirimli fiyat",
+        saved:"Kazancın", footer:"QuickKit genel amaçlı hesaplamalar sunar. Önemli fiyat ve koşulları ilgili satıcıdan doğrulayın."
+      }
+    };
+    function calculate() {
+      const p = Math.max(0, Number($("price").value) || 0);
+      const d = Math.min(100, Math.max(0, Number($("discount").value) || 0));
+      const saved = p * d / 100;
+      const locale = language === "tr" ? "tr-TR" : "en-US";
+      $("finalPrice").textContent = (p - saved).toLocaleString(locale, {minimumFractionDigits:2, maximumFractionDigits:2});
+      $("saved").textContent = saved.toLocaleString(locale, {minimumFractionDigits:2, maximumFractionDigits:2});
+    }
+    function setLanguage(next) {
+      language = next;
+      const c = copy[language];
+      $("langBtn").textContent = c.button;
+      $("eyebrow").textContent = c.eyebrow;
+      $("headline").textContent = c.headline;
+      $("intro").textContent = c.intro;
+      $("toolTitle").textContent = c.title;
+      $("toolSub").textContent = c.sub;
+      $("priceLabel").textContent = c.price;
+      $("discountLabel").textContent = c.discount;
+      $("finalLabel").textContent = c.final;
+      $("savedLabel").textContent = c.saved;
+      $("footerText").textContent = c.footer;
+      document.documentElement.lang = language;
+      calculate();
+    }
+    $("langBtn").addEventListener("click", () => setLanguage(language === "en" ? "tr" : "en"));
+    $("price").addEventListener("input", calculate);
+    $("discount").addEventListener("input", calculate);
+    calculate();
+  </script>
+</body>
+</html>
