@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="LAIzz0NJa5nZEfIEndoxSLKs-CLtzphSk36b0B-VQcM" />
-  <meta name="description" content="Free online calculators and unit converter for length, weight, temperature and speed. Ücretsiz hesap makineleri ve uzunluk, ağırlık, sıcaklık, hız birim dönüştürücü.">
+  <meta name="description" content="QuickKit offers 17 free online calculators: discount, VAT, percentage, bill split, grades, unit conversion, date, age, time, tip, fuel, loan, interest, area, average, ratio and percentage change. Ücretsiz çevrimiçi hesaplama araçları.">
   <link rel="canonical" href="https://quickkit-hub.github.io/quickkit/">
   <title>Free Online Calculators | QuickKit</title>
   <style>
@@ -59,6 +59,17 @@
       <button class="tab" id="splitTab" type="button" data-tr="Hesap Paylaşımı" data-en="Bill Splitter">Hesap Paylaşımı</button>
       <button class="tab" id="gradeTab" type="button" data-tr="Not Ortalaması" data-en="Grade Average">Not Ortalaması</button>
       <button class="tab" id="convertTab" type="button" data-tr="Birim Dönüştürücü" data-en="Unit Converter">Birim Dönüştürücü</button>
+      <button class="tab" id="dateTab" type="button" data-tr="Tarih Hesaplayıcı" data-en="Date Calculator">Tarih Hesaplayıcı</button>
+      <button class="tab" id="ageTab" type="button" data-tr="Yaş Hesaplayıcı" data-en="Age Calculator">Yaş Hesaplayıcı</button>
+      <button class="tab" id="timeTab" type="button" data-tr="Süre Hesaplayıcı" data-en="Time Calculator">Süre Hesaplayıcı</button>
+      <button class="tab" id="tipTab" type="button" data-tr="Bahşiş Hesaplayıcı" data-en="Tip Calculator">Bahşiş Hesaplayıcı</button>
+      <button class="tab" id="fuelTab" type="button" data-tr="Yakıt Maliyeti" data-en="Fuel Cost">Yakıt Maliyeti</button>
+      <button class="tab" id="loanTab" type="button" data-tr="Kredi Hesaplayıcı" data-en="Loan Calculator">Kredi Hesaplayıcı</button>
+      <button class="tab" id="interestTab" type="button" data-tr="Faiz Hesaplayıcı" data-en="Interest Calculator">Faiz Hesaplayıcı</button>
+      <button class="tab" id="areaTab" type="button" data-tr="Alan Hesaplayıcı" data-en="Area Calculator">Alan Hesaplayıcı</button>
+      <button class="tab" id="averageTab" type="button" data-tr="Ortalama Hesaplayıcı" data-en="Average Calculator">Ortalama Hesaplayıcı</button>
+      <button class="tab" id="ratioTab" type="button" data-tr="Oran Hesaplayıcı" data-en="Ratio Calculator">Oran Hesaplayıcı</button>
+      <button class="tab" id="changeTab" type="button" data-tr="Yüzde Değişim" data-en="Percentage Change">Yüzde Değişim</button>
     </nav>
 
     <main class="card" id="discountCard">
@@ -140,6 +151,117 @@
       </div>
     </main>
 
+
+
+    <main class="card" id="dateCard" hidden>
+      <h2 data-tr="Tarih Hesaplayıcı" data-en="Date Calculator">Tarih Hesaplayıcı</h2>
+      <p class="hint" data-tr="İki tarih arasındaki gün farkını bul veya tarihe gün ekle/çıkar." data-en="Find days between dates or add/subtract days.">İki tarih arasındaki gün farkını bul veya tarihe gün ekle/çıkar.</p>
+      <div class="grid">
+        <div class="field"><label for="dateStart" data-tr="Başlangıç tarihi" data-en="Start date">Başlangıç tarihi</label><input id="dateStart" type="date"></div>
+        <div class="field"><label for="dateEnd" data-tr="Bitiş tarihi" data-en="End date">Bitiş tarihi</label><input id="dateEnd" type="date"></div>
+      </div>
+      <div class="result"><div class="caption" data-tr="Gün farkı" data-en="Days between">Gün farkı</div><div class="value" id="dateDiff">—</div></div>
+      <div class="grid">
+        <div class="field"><label for="dateBase" data-tr="Tarih" data-en="Date">Tarih</label><input id="dateBase" type="date"></div>
+        <div class="field"><label for="dateDays" data-tr="Eklenecek/çıkarılacak gün" data-en="Days to add/subtract">Eklenecek/çıkarılacak gün</label><input id="dateDays" type="number" value="30" step="1"></div>
+      </div>
+      <div class="field"><select id="dateOp"><option value="add" data-tr="Gün ekle" data-en="Add days">Gün ekle</option><option value="sub" data-tr="Gün çıkar" data-en="Subtract days">Gün çıkar</option></select></div>
+      <div class="result"><div class="caption" data-tr="Yeni tarih" data-en="New date">Yeni tarih</div><div class="value" id="dateOut">—</div></div>
+    </main>
+
+    <main class="card" id="ageCard" hidden>
+      <h2 data-tr="Yaş Hesaplayıcı" data-en="Age Calculator">Yaş Hesaplayıcı</h2>
+      <p class="hint" data-tr="Doğum tarihine göre tam yaşını ve bir sonraki doğum gününe kalan süreyi hesapla." data-en="Calculate your exact age and time until your next birthday.">Doğum tarihine göre tam yaşını ve bir sonraki doğum gününe kalan süreyi hesapla.</p>
+      <div class="field"><label for="birthDate" data-tr="Doğum tarihi" data-en="Date of birth">Doğum tarihi</label><input id="birthDate" type="date"></div>
+      <div class="result"><div class="caption" data-tr="Yaşın" data-en="Your age">Yaşın</div><div class="value" id="ageOut">—</div><div class="details"><span data-tr="Sonraki doğum gününe kalan" data-en="Until next birthday">Sonraki doğum gününe kalan</span><strong id="birthdayOut">—</strong></div></div>
+    </main>
+
+    <main class="card" id="timeCard" hidden>
+      <h2 data-tr="Süre Hesaplayıcı" data-en="Time Calculator">Süre Hesaplayıcı</h2>
+      <p class="hint" data-tr="İki saat arasındaki süreyi hesapla." data-en="Calculate the duration between two times.">İki saat arasındaki süreyi hesapla.</p>
+      <div class="grid">
+        <div class="field"><label for="timeStart" data-tr="Başlangıç saati" data-en="Start time">Başlangıç saati</label><input id="timeStart" type="time" value="09:00"></div>
+        <div class="field"><label for="timeEnd" data-tr="Bitiş saati" data-en="End time">Bitiş saati</label><input id="timeEnd" type="time" value="17:00"></div>
+      </div>
+      <div class="result"><div class="caption" data-tr="Toplam süre" data-en="Total duration">Toplam süre</div><div class="value" id="timeOut">8 sa 0 dk</div></div>
+    </main>
+
+    <main class="card" id="tipCard" hidden>
+      <h2 data-tr="Bahşiş Hesaplayıcı" data-en="Tip Calculator">Bahşiş Hesaplayıcı</h2>
+      <p class="hint" data-tr="Bahşişi ve kişi başı ödemeyi hesapla." data-en="Calculate the tip and amount per person.">Bahşişi ve kişi başı ödemeyi hesapla.</p>
+      <div class="grid">
+        <div class="field"><label for="tipBill" data-tr="Hesap tutarı (₺)" data-en="Bill amount (₺)">Hesap tutarı (₺)</label><input id="tipBill" type="number" min="0" step=".01" value="500"></div>
+        <div class="field"><label for="tipRate" data-tr="Bahşiş (%)" data-en="Tip (%)">Bahşiş (%)</label><input id="tipRate" type="number" min="0" step=".1" value="10"></div>
+      </div>
+      <div class="field"><label for="tipPeople" data-tr="Kişi sayısı" data-en="People">Kişi sayısı</label><input id="tipPeople" type="number" min="1" step="1" value="2"></div>
+      <div class="result"><div class="caption" data-tr="Toplam ödeme" data-en="Total bill">Toplam ödeme</div><div class="value" id="tipTotal">—</div><div class="details"><span data-tr="Bahşiş tutarı" data-en="Tip amount">Bahşiş tutarı</span><strong id="tipAmount">—</strong></div><div class="details"><span data-tr="Kişi başı" data-en="Per person">Kişi başı</span><strong id="tipPerPerson">—</strong></div></div>
+    </main>
+
+    <main class="card" id="fuelCard" hidden>
+      <h2 data-tr="Yakıt Maliyeti Hesaplayıcı" data-en="Fuel Cost Calculator">Yakıt Maliyeti Hesaplayıcı</h2>
+      <p class="hint" data-tr="Mesafe, tüketim ve litre fiyatına göre yol yakıt maliyetini bul." data-en="Estimate trip fuel cost from distance, consumption and fuel price.">Mesafe, tüketim ve litre fiyatına göre yol yakıt maliyetini bul.</p>
+      <div class="grid">
+        <div class="field"><label for="fuelDistance" data-tr="Mesafe (km)" data-en="Distance (km)">Mesafe (km)</label><input id="fuelDistance" type="number" min="0" value="100"></div>
+        <div class="field"><label for="fuelConsumption" data-tr="Tüketim (L/100 km)" data-en="Consumption (L/100 km)">Tüketim (L/100 km)</label><input id="fuelConsumption" type="number" min="0" step=".1" value="7"></div>
+      </div>
+      <div class="field"><label for="fuelPrice" data-tr="Yakıt litre fiyatı (₺)" data-en="Fuel price per litre (₺)">Yakıt litre fiyatı (₺)</label><input id="fuelPrice" type="number" min="0" step=".01" value="45"></div>
+      <div class="result"><div class="caption" data-tr="Tahmini yakıt maliyeti" data-en="Estimated fuel cost">Tahmini yakıt maliyeti</div><div class="value" id="fuelCost">—</div><div class="details"><span data-tr="Gerekli yakıt" data-en="Fuel needed">Gerekli yakıt</span><strong id="fuelLitres">—</strong></div></div>
+    </main>
+
+    <main class="card" id="loanCard" hidden>
+      <h2 data-tr="Kredi Taksit Hesaplayıcı" data-en="Loan Payment Calculator">Kredi Taksit Hesaplayıcı</h2>
+      <p class="hint" data-tr="Sabit aylık faiz varsayımıyla yaklaşık taksit hesaplar. Vergi ve ek ücretler dahil değildir." data-en="Estimates payments using a fixed monthly rate. Taxes and extra fees are excluded.">Sabit aylık faiz varsayımıyla yaklaşık taksit hesaplar. Vergi ve ek ücretler dahil değildir.</p>
+      <div class="grid">
+        <div class="field"><label for="loanPrincipal" data-tr="Kredi tutarı (₺)" data-en="Loan amount (₺)">Kredi tutarı (₺)</label><input id="loanPrincipal" type="number" min="0" step=".01" value="100000"></div>
+        <div class="field"><label for="loanRate" data-tr="Aylık faiz (%)" data-en="Monthly interest (%)">Aylık faiz (%)</label><input id="loanRate" type="number" min="0" step=".01" value="3"></div>
+      </div>
+      <div class="field"><label for="loanMonths" data-tr="Vade (ay)" data-en="Term (months)">Vade (ay)</label><input id="loanMonths" type="number" min="1" step="1" value="12"></div>
+      <div class="result"><div class="caption" data-tr="Aylık taksit" data-en="Monthly payment">Aylık taksit</div><div class="value" id="loanPayment">—</div><div class="details"><span data-tr="Toplam geri ödeme" data-en="Total repayment">Toplam geri ödeme</span><strong id="loanTotal">—</strong></div><div class="details"><span data-tr="Toplam faiz" data-en="Total interest">Toplam faiz</span><strong id="loanInterest">—</strong></div></div>
+    </main>
+
+    <main class="card" id="interestCard" hidden>
+      <h2 data-tr="Faiz Hesaplayıcı" data-en="Interest Calculator">Faiz Hesaplayıcı</h2>
+      <p class="hint" data-tr="Basit veya bileşik faizle varsayımsal getiriyi hesapla." data-en="Calculate hypothetical growth with simple or compound interest.">Basit veya bileşik faizle varsayımsal getiriyi hesapla.</p>
+      <div class="grid">
+        <div class="field"><label for="interestPrincipal" data-tr="Başlangıç tutarı (₺)" data-en="Principal (₺)">Başlangıç tutarı (₺)</label><input id="interestPrincipal" type="number" min="0" step=".01" value="10000"></div>
+        <div class="field"><label for="interestRate" data-tr="Yıllık oran (%)" data-en="Annual rate (%)">Yıllık oran (%)</label><input id="interestRate" type="number" min="0" step=".01" value="10"></div>
+      </div>
+      <div class="grid">
+        <div class="field"><label for="interestYears" data-tr="Süre (yıl)" data-en="Duration (years)">Süre (yıl)</label><input id="interestYears" type="number" min="0" step=".1" value="3"></div>
+        <div class="field"><label for="interestType" data-tr="Faiz türü" data-en="Interest type">Faiz türü</label><select id="interestType"><option value="compound" data-tr="Bileşik faiz (yıllık)" data-en="Compound (annual)">Bileşik faiz (yıllık)</option><option value="simple" data-tr="Basit faiz" data-en="Simple interest">Basit faiz</option></select></div>
+      </div>
+      <div class="result"><div class="caption" data-tr="Dönem sonu tutarı" data-en="Final amount">Dönem sonu tutarı</div><div class="value" id="interestFinal">—</div><div class="details"><span data-tr="Faiz tutarı" data-en="Interest earned">Faiz tutarı</span><strong id="interestEarned">—</strong></div></div>
+    </main>
+
+    <main class="card" id="areaCard" hidden>
+      <h2 data-tr="Alan Hesaplayıcı" data-en="Area Calculator">Alan Hesaplayıcı</h2>
+      <p class="hint" data-tr="Dikdörtgen, kare veya dairenin alanını hesapla." data-en="Calculate the area of a rectangle, square or circle.">Dikdörtgen, kare veya dairenin alanını hesapla.</p>
+      <div class="field"><label for="areaShape" data-tr="Şekil" data-en="Shape">Şekil</label><select id="areaShape"><option value="rect" data-tr="Dikdörtgen" data-en="Rectangle">Dikdörtgen</option><option value="square" data-tr="Kare" data-en="Square">Kare</option><option value="circle" data-tr="Daire" data-en="Circle">Daire</option><option value="triangle" data-tr="Üçgen" data-en="Triangle">Üçgen</option></select></div>
+      <div class="grid"><div class="field"><label id="areaLabelA" for="areaA" data-tr="Uzunluk" data-en="Length">Uzunluk</label><input id="areaA" type="number" min="0" value="5"></div><div class="field" id="areaBWrap"><label id="areaLabelB" for="areaB" data-tr="Genişlik" data-en="Width">Genişlik</label><input id="areaB" type="number" min="0" value="3"></div></div>
+      <div class="result"><div class="caption" data-tr="Alan (birim²)" data-en="Area (units²)">Alan (birim²)</div><div class="value" id="areaResult">—</div></div>
+    </main>
+
+    <main class="card" id="averageCard" hidden>
+      <h2 data-tr="Ortalama Hesaplayıcı" data-en="Average Calculator">Ortalama Hesaplayıcı</h2>
+      <p class="hint" data-tr="Sayıları virgül veya boşlukla ayırarak gir; ortalama, en küçük ve en büyük değeri gör." data-en="Enter numbers separated by commas or spaces to get the mean, minimum and maximum.">Sayıları virgül veya boşlukla ayırarak gir; ortalama, en küçük ve en büyük değeri gör.</p>
+      <div class="field"><label for="averageValues" data-tr="Sayılar" data-en="Numbers">Sayılar</label><textarea id="averageValues" rows="3" placeholder="12, 18, 25, 30"></textarea></div>
+      <div class="result"><div class="caption" data-tr="Aritmetik ortalama" data-en="Arithmetic mean">Aritmetik ortalama</div><div class="value" id="averageResult">—</div><div class="details"><span data-tr="En küçük / En büyük" data-en="Minimum / Maximum">En küçük / En büyük</span><strong id="averageRange">—</strong></div></div>
+    </main>
+
+    <main class="card" id="ratioCard" hidden>
+      <h2 data-tr="Oran Hesaplayıcı" data-en="Ratio Calculator">Oran Hesaplayıcı</h2>
+      <p class="hint" data-tr="A:B oranını sadeleştir veya orantıda bilinmeyeni bul." data-en="Simplify an A:B ratio or solve a proportion.">A:B oranını sadeleştir veya orantıda bilinmeyeni bul.</p>
+      <div class="grid"><div class="field"><label for="ratioA">A</label><input id="ratioA" type="number" step="any" value="12"></div><div class="field"><label for="ratioB">B</label><input id="ratioB" type="number" step="any" value="8"></div></div>
+      <div class="result"><div class="caption" data-tr="Sadeleştirilmiş oran" data-en="Simplified ratio">Sadeleştirilmiş oran</div><div class="value" id="ratioResult">—</div></div>
+    </main>
+
+    <main class="card" id="changeCard" hidden>
+      <h2 data-tr="Yüzde Değişim Hesaplayıcı" data-en="Percentage Change Calculator">Yüzde Değişim Hesaplayıcı</h2>
+      <p class="hint" data-tr="İlk değerden son değere artış veya azalış oranını hesapla." data-en="Calculate the percentage increase or decrease from an initial to a final value.">İlk değerden son değere artış veya azalış oranını hesapla.</p>
+      <div class="grid"><div class="field"><label for="changeOld" data-tr="İlk değer" data-en="Initial value">İlk değer</label><input id="changeOld" type="number" step="any" value="100"></div><div class="field"><label for="changeNew" data-tr="Son değer" data-en="Final value">Son değer</label><input id="changeNew" type="number" step="any" value="125"></div></div>
+      <div class="result"><div class="caption" data-tr="Yüzde değişim" data-en="Percentage change">Yüzde değişim</div><div class="value" id="changeResult">—</div></div>
+    </main>
+
     <section class="content" aria-label="Calculator guides">
       <h2 data-tr="Ücretsiz çevrimiçi hesaplama araçları" data-en="Free online calculators">Ücretsiz çevrimiçi hesaplama araçları</h2>
       <p data-tr="QuickKit; alışverişte indirim tutarını bulmak, KDV eklemek veya çıkarmak, yüzde hesaplamak, ortak hesabı bölüştürmek ve not ortalamasını öğrenmek için kullanabileceğin ücretsiz araçları tek sayfada bir araya getirir. Hesaplama yapmak için üyelik gerekmez." data-en="QuickKit brings together free tools for calculating discounts, adding or removing VAT, finding percentages, splitting bills and working out grade averages. Everything is available on one page, with no account required.">QuickKit; alışverişte indirim tutarını bulmak, KDV eklemek veya çıkarmak, yüzde hesaplamak, ortak hesabı bölüştürmek ve not ortalamasını öğrenmek için kullanabileceğin ücretsiz araçları tek sayfada bir araya getirir. Hesaplama yapmak için üyelik gerekmez.</p>
@@ -163,6 +285,8 @@
       <h3 data-tr="Birim dönüştürme" data-en="Unit conversion">Birim dönüştürme</h3>
       <p data-tr="Birim dönüştürücü ile uzunluk, ağırlık, sıcaklık ve hız ölçülerini birbirine çevirebilirsin. Değeri gir, dönüştürme türünü ve birimleri seç; sonucu anında gör." data-en="Use the unit converter to convert length, weight, temperature and speed measurements. Enter a value, choose the category and units, and see the result instantly.">Birim dönüştürücü ile uzunluk, ağırlık, sıcaklık ve hız ölçülerini birbirine çevirebilirsin. Değeri gir, dönüştürme türünü ve birimleri seç; sonucu anında gör.</p>
 
+      <h3 data-tr="Ek hesaplama araçları" data-en="More calculation tools">Ek hesaplama araçları</h3>
+      <p data-tr="QuickKit ayrıca tarih ve yaş hesaplama, saat aralığı, bahşiş, yakıt maliyeti, kredi taksiti, basit ve bileşik faiz, geometrik alan, sayı ortalaması, oran ve yüzde değişim hesaplama araçları sunar." data-en="QuickKit also includes date and age calculators, time duration, tip, fuel cost, loan payment, simple and compound interest, geometric area, number average, ratio and percentage change tools.">QuickKit ayrıca tarih ve yaş hesaplama, saat aralığı, bahşiş, yakıt maliyeti, kredi taksiti, basit ve bileşik faiz, geometrik alan, sayı ortalaması, oran ve yüzde değişim hesaplama araçları sunar.</p>
       <h2 data-tr="Sık sorulan sorular" data-en="Frequently asked questions">Sık sorulan sorular</h2>
       <div class="faq"><h3 data-tr="QuickKit ücretsiz mi?" data-en="Is QuickKit free?">QuickKit ücretsiz mi?</h3><p data-tr="Evet. Bu sayfadaki hesaplama araçlarını ücretsiz kullanabilirsin." data-en="Yes. You can use the calculators on this page for free.">Evet. Bu sayfadaki hesaplama araçlarını ücretsiz kullanabilirsin.</p></div>
       <div class="faq"><h3 data-tr="Hesaplama yapmak için kayıt olmam gerekiyor mu?" data-en="Do I need to sign up?">Hesaplama yapmak için kayıt olmam gerekiyor mu?</h3><p data-tr="Hayır. Araçları kullanmak için hesap oluşturman gerekmez." data-en="No. You do not need to create an account to use the tools.">Hayır. Araçları kullanmak için hesap oluşturman gerekmez.</p></div>
@@ -197,10 +321,11 @@
     $('vatBaseLabel').textContent = language==='tr'?'KDV hariç tutar':'Amount before VAT';
   }
   function showTool(tool){
-    const tools = ['discount','vat','percent','split','grade','convert'];
-    tools.forEach(name => {
-      $(name+'Card').hidden = name !== tool;
-      $(name+'Tab').classList.toggle('active', name === tool);
+    document.querySelectorAll('.card[id$="Card"]').forEach(card => {
+      card.hidden = card.id !== tool+'Card';
+    });
+    document.querySelectorAll('.tab[id$="Tab"]').forEach(tab => {
+      tab.classList.toggle('active', tab.id === tool+'Tab');
     });
   }
   function updatePercent(){
@@ -280,11 +405,107 @@
       ? new Intl.NumberFormat(language==='tr'?'tr-TR':'en-US',{maximumFractionDigits:2}).format(values.reduce((a,b)=>a+b,0)/values.length)
       : '—';
   }
+
+  const fmt = n => new Intl.NumberFormat(language==='tr'?'tr-TR':'en-US',{maximumFractionDigits:2}).format(n);
+  const val = id => Number($(id).value);
+  const safe = n => Number.isFinite(n) ? n : 0;
+  function localDate(id){const v=$(id).value;if(!v)return null;const [y,m,d]=v.split('-').map(Number);return new Date(Date.UTC(y,m-1,d));}
+  function updateDates(){
+    const a=localDate('dateStart'),b=localDate('dateEnd');
+    $('dateDiff').textContent=a&&b?fmt(Math.abs((b-a)/86400000)):'—';
+    const base=localDate('dateBase'),days=val('dateDays');
+    if(!base||!Number.isInteger(days)||!Number.isFinite(days)){$('dateOut').textContent='—';return;}
+    base.setUTCDate(base.getUTCDate()+( $('dateOp').value==='add'?days:-days ));
+    $('dateOut').textContent=new Intl.DateTimeFormat(language==='tr'?'tr-TR':'en-US',{day:'2-digit',month:'long',year:'numeric',timeZone:'UTC'}).format(base);
+  }
+  function updateAge(){
+    const birth=localDate('birthDate');if(!birth){$('ageOut').textContent='—';$('birthdayOut').textContent='—';return;}
+    const now=new Date(),today=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()));
+    if(birth>today){$('ageOut').textContent=language==='tr'?'Geçersiz tarih':'Invalid date';$('birthdayOut').textContent='—';return;}
+    let years=today.getUTCFullYear()-birth.getUTCFullYear();
+    let birthdayThis=new Date(Date.UTC(today.getUTCFullYear(),birth.getUTCMonth(),birth.getUTCDate()));
+    if(birthdayThis>today)years--;
+    let next=new Date(Date.UTC(today.getUTCFullYear(),birth.getUTCMonth(),birth.getUTCDate()));
+    if(next<=today)next.setUTCFullYear(next.getUTCFullYear()+1);
+    $('ageOut').textContent=fmt(years)+(language==='tr'?' yaş':' years');
+    $('birthdayOut').textContent=fmt(Math.round((next-today)/86400000))+(language==='tr'?' gün':' days');
+  }
+  function updateTime(){
+    const a=$('timeStart').value,b=$('timeEnd').value;if(!a||!b){$('timeOut').textContent='—';return;}
+    let start=Number(a.slice(0,2))*60+Number(a.slice(3)),end=Number(b.slice(0,2))*60+Number(b.slice(3));
+    if(end<start)end+=1440;const diff=end-start;
+    $('timeOut').textContent=fmt(Math.floor(diff/60))+(language==='tr'?' sa ':' h ')+fmt(diff%60)+(language==='tr'?' dk':' min');
+  }
+  function updateTip(){
+    const bill=Math.max(0,val('tipBill')||0),rate=Math.max(0,val('tipRate')||0),people=Math.max(1,Math.floor(val('tipPeople')||1));
+    const tip=bill*rate/100,total=bill+tip;
+    $('tipTotal').textContent=money(total);$('tipAmount').textContent=money(tip);$('tipPerPerson').textContent=money(total/people);
+  }
+  function updateFuel(){
+    const distance=Math.max(0,val('fuelDistance')||0),cons=Math.max(0,val('fuelConsumption')||0),price=Math.max(0,val('fuelPrice')||0);
+    const litres=distance*cons/100;$('fuelLitres').textContent=fmt(litres)+' L';$('fuelCost').textContent=money(litres*price);
+  }
+  function updateLoan(){
+    const principal=Math.max(0,val('loanPrincipal')||0),rate=Math.max(0,val('loanRate')||0)/100,n=Math.floor(val('loanMonths')||0);
+    if(!n){$('loanPayment').textContent='—';$('loanTotal').textContent='—';$('loanInterest').textContent='—';return;}
+    const payment=rate===0?principal/n:principal*rate/(1-Math.pow(1+rate,-n)),total=payment*n;
+    $('loanPayment').textContent=money(payment);$('loanTotal').textContent=money(total);$('loanInterest').textContent=money(total-principal);
+  }
+  function updateInterest(){
+    const p=Math.max(0,val('interestPrincipal')||0),r=Math.max(0,val('interestRate')||0)/100,t=Math.max(0,val('interestYears')||0);
+    const final=$('interestType').value==='simple'?p*(1+r*t):p*Math.pow(1+r,t);
+    $('interestFinal').textContent=money(final);$('interestEarned').textContent=money(final-p);
+  }
+  function updateArea(){
+    const a=Math.max(0,val('areaA')||0),b=Math.max(0,val('areaB')||0),shape=$('areaShape').value;
+    $('areaBWrap').hidden=shape==='square'||shape==='circle';
+    $('areaLabelA').textContent=language==='tr'?(shape==='circle'?'Yarıçap':shape==='square'?'Kenar':'Uzunluk'):(shape==='circle'?'Radius':shape==='square'?'Side':'Length');
+    $('areaLabelB').textContent=language==='tr'?(shape==='triangle'?'Yükseklik':'Genişlik'):(shape==='triangle'?'Height':'Width');
+    const area=shape==='circle'?Math.PI*a*a:shape==='square'?a*a:shape==='triangle'?a*b/2:a*b;
+    $('areaResult').textContent=fmt(area);
+  }
+  function updateAverage(){
+    const raw=$('averageValues').value.trim(),nums=raw.split(/[;,\s]+/).filter(Boolean).map(Number);
+    const valid=nums.length&&nums.every(Number.isFinite);
+    $('averageResult').textContent=valid?fmt(nums.reduce((x,y)=>x+y,0)/nums.length):'—';
+    $('averageRange').textContent=valid?fmt(Math.min(...nums))+' / '+fmt(Math.max(...nums)):'—';
+  }
+  function gcd(a,b){a=Math.abs(Math.round(a));b=Math.abs(Math.round(b));while(b)[a,b]=[b,a%b];return a;}
+  function updateRatio(){
+    const a=val('ratioA'),b=val('ratioB');
+    if(!Number.isFinite(a)||!Number.isFinite(b)||(!a&&!b)){$('ratioResult').textContent='—';return;}
+    if(Number.isInteger(a)&&Number.isInteger(b)){const d=gcd(a,b);$('ratioResult').textContent=(a/d)+':'+(b/d);}
+    else {$('ratioResult').textContent=fmt(a)+':'+fmt(b);}
+  }
+  function updateChange(){
+    const a=val('changeOld'),b=val('changeNew');
+    if(!Number.isFinite(a)||!Number.isFinite(b)||a===0){$('changeResult').textContent='—';return;}
+    const change=(b-a)/Math.abs(a)*100;
+    $('changeResult').textContent=(change>0?'+':'')+fmt(change)+'%';
+  }
+  function bindInputs(ids,fn){ids.forEach(id=>{const el=$(id);el.addEventListener('input',fn);el.addEventListener('change',fn);});}
+  bindInputs(['dateStart','dateEnd','dateBase','dateDays','dateOp'],updateDates);
+  bindInputs(['birthDate'],updateAge);
+  bindInputs(['timeStart','timeEnd'],updateTime);
+  bindInputs(['tipBill','tipRate','tipPeople'],updateTip);
+  bindInputs(['fuelDistance','fuelConsumption','fuelPrice'],updateFuel);
+  bindInputs(['loanPrincipal','loanRate','loanMonths'],updateLoan);
+  bindInputs(['interestPrincipal','interestRate','interestYears','interestType'],updateInterest);
+  bindInputs(['areaShape','areaA','areaB'],updateArea);
+  bindInputs(['averageValues'],updateAverage);
+  bindInputs(['ratioA','ratioB'],updateRatio);
+  bindInputs(['changeOld','changeNew'],updateChange);
+  const today=new Date(),todayString=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
+  $('birthDate').max=todayString;
+  $('dateStart').value=todayString;$('dateEnd').value=todayString;$('dateBase').value=todayString;
+  updateDates();updateAge();updateTime();updateTip();updateFuel();updateLoan();updateInterest();updateArea();updateAverage();updateRatio();updateChange();
+  const allTools=['discount','vat','percent','split','grade','convert','date','age','time','tip','fuel','loan','interest','area','average','ratio','change'];
+  allTools.forEach(name=>$(name+'Tab').addEventListener('click',()=>showTool(name)));
   function setLanguage(lang){
     language=lang; document.documentElement.lang=lang;
     document.querySelectorAll('[data-tr]').forEach(el=>{el.textContent=el.dataset[lang];});
     $('langBtn').textContent=lang==='tr'?'English':'Türkçe';
-    updateDiscount(); updateVat(); updatePercent(); updateSplit(); updateGrade(); populateUnits();
+    updateDiscount(); updateVat(); updatePercent(); updateSplit(); updateGrade(); populateUnits(); updateDates(); updateAge(); updateTime(); updateTip(); updateFuel(); updateLoan(); updateInterest(); updateArea(); updateAverage(); updateRatio(); updateChange();
   }
   ['price','discount'].forEach(id=>$(id).addEventListener('input',updateDiscount));
   ['vatPrice','vatRate','vatMode'].forEach(id=>$(id).addEventListener('input',updateVat));
@@ -298,7 +519,7 @@
   $('vatMode').addEventListener('change',updateVat);
   ['discount','vat','percent','split','grade','convert'].forEach(name=>$(name+'Tab').addEventListener('click',()=>showTool(name)));
   $('langBtn').addEventListener('click',()=>setLanguage(language==='tr'?'en':'tr'));
-  updateDiscount(); updateVat(); updatePercent(); updateSplit(); updateGrade(); populateUnits();
+  updateDiscount(); updateVat(); updatePercent(); updateSplit(); updateGrade(); populateUnits(); updateDates(); updateAge(); updateTime(); updateTip(); updateFuel(); updateLoan(); updateInterest(); updateArea(); updateAverage(); updateRatio(); updateChange();
 </script>
 </body>
 </html>
