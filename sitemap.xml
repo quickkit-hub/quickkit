@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://quickkit-hub.github.io/quickkit/</loc>
-  </url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/discount-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/vat-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/percentage-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/bill-splitter.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/grade-average-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/unit-converter.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/date-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/age-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/time-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/tip-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/fuel-cost-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/loan-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/interest-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/area-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/average-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/ratio-calculator.html</loc></url>
+  <url><loc>https://quickkit-hub.github.io/quickkit/percentage-change-calculator.html</loc></url>
 </urlset>

@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://quickkit-hub.github.io/quickkit/sitemap.xml
